@@ -21,7 +21,8 @@ const groups = [
   ['Usi', [
     [K + 'social/avatar-github-1024.png', null, 'Avatar GitHub', 'in uso', 'GitHub mostra lo stesso avatar in tema chiaro e scuro: il fondo Carta lo rende leggibile su entrambi.'],
     [K + 'social/anteprima-repo-1280x640.png', null, 'Anteprima di agent-kit', '1280×640', 'L\'immagine che compare quando condividi il link di agent-kit. Non va sui prodotti, che hanno la loro identità.'],
-    [K + 'social/copertina-linkedin-1584x396.png', null, 'Copertina LinkedIn', '1584×396', 'È lì che l\'org compare accanto al CV. Scritta a destra: la foto profilo copre il basso a sinistra.'],
+    [K + 'social/linkedin-copertina-1584x396.png', null, 'Copertina LinkedIn', 'in uso', 'Il tuo messaggio da frontend engineer in stile ferrarolabs. Testo a destra: la foto profilo copre il basso a sinistra.'],
+    [K + 'social/linkedin-in-primo-piano-jamly-1200x627.png', null, 'In primo piano LinkedIn', 'in uso', 'Miniature di jamly e agent-kit nella sezione in primo piano del profilo.'],
     [K + 'sfondi/ferrarolabs-sfondo-3840x2160.png', null, 'Sfondo desktop', '3840×2160', 'Il tuo desktop.'],
     [K + 'palette/ferrarolabs-palette.png', null, 'Palette', 'png · svg', 'Per riconoscere i colori a colpo d\'occhio e passarli a chi stampa.'],
   ]],
@@ -51,7 +52,7 @@ h1{font-size:30px;font-weight:600;margin:0 0 4px}h1 b{color:${EMBER}}
 .sub{opacity:.6;margin:0 0 36px}
 h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin:36px 0 14px}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.row.u{grid-template-columns:repeat(5,1fr)}
+.row.u{grid-template-columns:repeat(3,1fr)}
 .card{background:#fff;border:1px solid rgba(26,28,32,.1);padding:14px}
 .thumb{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;border:1px solid rgba(26,28,32,.08)}
 .thumb img{max-width:82%;max-height:78%}

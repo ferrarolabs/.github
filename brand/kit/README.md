@@ -35,7 +35,8 @@ Per questo il README del profilo GitHub non ha più il logo: l'avatar dell'org �
 | `png/…-{orizzontale,scritta}-{chiaro,scuro}-2000.png` | Come sopra, per le forme larghe. |
 | `social/avatar-github-1024.png` | **In uso**: avatar dell'org su GitHub. Il punzone sta su un quadrato Carta perché GitHub mostra lo stesso avatar sia in tema chiaro sia scuro: il fondo Carta lo rende leggibile su entrambi. |
 | `social/anteprima-repo-1280x640.png` | Anteprima dei link di **agent-kit** quando lo condividi su LinkedIn o in chat. Non va sui prodotti (jamly ha la sua identità). |
-| `social/copertina-linkedin-1584x396.png` | Copertina del tuo profilo LinkedIn: è lì che l'org compare accanto al CV. Scritta a destra perché la foto profilo copre l'angolo in basso a sinistra. |
+| `social/linkedin-copertina-1584x396.png` | **In uso**: copertina del tuo profilo LinkedIn, dove l'org compare accanto al CV. Tiene il tuo messaggio da frontend engineer in stile ferrarolabs; testo a destra perché la foto profilo copre il basso a sinistra. |
+| `social/linkedin-in-primo-piano-{jamly,agent-kit}-1200x627.png` | **In uso**: miniature dei due elementi in primo piano su LinkedIn, che portano ai repo. |
 | `sfondi/ferrarolabs-sfondo-3840x2160.png` | Sfondo del tuo desktop. |
 | `palette/ferrarolabs-palette.{png,svg}` | Tavola dei colori, per riconoscerli a colpo d'occhio e passarli a chi stampa. |
 
