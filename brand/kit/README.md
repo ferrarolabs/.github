@@ -4,59 +4,64 @@ Il logo è un **punzone**: un quadrato smussato pieno, con `f_` ritagliato dentr
 Il cursore `_` ha la stessa posizione, lo stesso spessore e la stessa lunghezza del piede della `l` di Geist Mono.
 È l'unico elemento color brace.
 
-Tutti i file sono generati da `brand/studio/` (vedi [Rigenerare](#rigenerare)): non modificarli a mano.
+Ogni file qui dentro esiste per un uso preciso, scritto accanto. Se un uso sparisce, sparisce anche il file.
+Tutto è generato da `brand/studio/` (vedi [Rigenerare](#rigenerare)): non modificare i file a mano.
 
 ## Le tre forme
 
-| Forma | File | Quando |
-|---|---|---|
-| **Punzone** | `ferrarolabs-punzone-*` | avatar, favicon, sticker, timbro, ricamo; ovunque lo spazio è quadrato o piccolo |
-| **Orizzontale** | `ferrarolabs-orizzontale-*` | punzone + nome: intestazioni, slide, anteprime, piè di pagina |
-| **Scritta** | `ferrarolabs-scritta-*` | solo `ferrarolabs_`: dove il punzone c'è già o servirebbe troppo spazio |
-
-## I quattro temi
-
-| Tema | Su che sfondo | Colori |
-|---|---|---|
-| `chiaro` | chiaro (carta, bianco) | punzone Inchiostro, lettere trasparenti, cursore Brace |
-| `scuro` | scuro (inchiostro, nero) | punzone Carta, lettere trasparenti, cursore Brace |
-| `mono` | chiaro, stampa a un colore | tutto Inchiostro, cursore ritagliato come la lettera |
-| `mono-negativo` | scuro, stampa a un colore | tutto Carta, cursore ritagliato come la lettera |
-
-Le lettere del punzone sono **ritagliate**, non disegnate: lasciano vedere il materiale sotto (stoffa, legno, metallo).
-
-## Cartelle
-
-| Cartella | Contenuto |
+| Forma | Perché esiste |
 |---|---|
-| `svg/` | i 12 originali vettoriali (3 forme × 4 temi), senza font: solo tracciati |
-| `png/` | punzone a 256, 512 e 1024 px; orizzontale e scritta larghi 2000 px; sfondo trasparente |
-| `web/` | `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` |
-| `social/` | `avatar-github-1024.png`, `anteprima-repo-1280x640.png`, `copertina-linkedin-1584x396.png` |
-| `sfondi/` | sfondo desktop 3840×2160 (va bene anche su schermi 1920×1080) |
-| `palette/` | tavola dei 6 colori con HEX e RGB, in SVG e PNG (generata da `build-palette.js`) |
+| **Punzone** | Dove lo spazio è quadrato o piccolo: avatar, sticker, timbro, ricamo. È il logo vero; le altre forme lo accompagnano. |
+| **Orizzontale** (punzone + nome) | Dove chi guarda non sa ancora chi sei: anteprime dei link, prima slide, documenti. Il punzone da solo non dice "ferrarolabs". |
+| **Scritta** (`ferrarolabs_`) | Dove il punzone c'è già o non ci sta: retro della maglietta sotto il punzone sul petto, copertina LinkedIn accanto alla tua foto. |
 
-Per il sito:
+## Le tre versioni
 
-```html
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-```
+| Versione | Perché esiste |
+|---|---|
+| `chiaro` | Schermi chiari. Punzone Inchiostro, cursore Brace. |
+| `scuro` | Schermi scuri. Un punzone Inchiostro su fondo scuro sparisce (contrasto 1,1:1), quindi si inverte: punzone Carta. |
+| `mono` | Stampa a un solo inchiostro (timbro, incisione, serigrafia a un colore, ricamo a un filo). Il cursore è ritagliato come la `f`, perché non c'è un secondo colore. L'inchiostro lo sceglie lo stampatore: lo stesso file va in nero, bianco o rosso. |
+
+**Regola: in uno stesso posto si vede una sola versione.** Chiaro e scuro non compaiono mai uno accanto all'altro.
+Per questo il README del profilo GitHub non ha più il logo: l'avatar dell'org è già lì sopra.
+
+## File
+
+| File | Perché esiste |
+|---|---|
+| `svg/ferrarolabs-{forma}-{versione}.svg` (9) | Originali vettoriali per stampa e grafica: si ingrandiscono senza perdere qualità e sono gli unici da dare a uno stampatore. |
+| `png/…-punzone-{chiaro,scuro}-1024.png` | Per app che non accettano SVG (Google Slides, Word, Canva, post LinkedIn). Una sola misura: le app rimpiccioliscono da sole. |
+| `png/…-{orizzontale,scritta}-{chiaro,scuro}-2000.png` | Come sopra, per le forme larghe. |
+| `social/avatar-github-1024.png` | **In uso**: avatar dell'org su GitHub. Il punzone sta su un quadrato Carta perché GitHub mostra lo stesso avatar sia in tema chiaro sia scuro: il fondo Carta lo rende leggibile su entrambi. |
+| `social/anteprima-repo-1280x640.png` | Anteprima dei link di **agent-kit** quando lo condividi su LinkedIn o in chat. Non va sui prodotti (jamly ha la sua identità). |
+| `social/copertina-linkedin-1584x396.png` | Copertina del tuo profilo LinkedIn: è lì che l'org compare accanto al CV. Scritta a destra perché la foto profilo copre l'angolo in basso a sinistra. |
+| `sfondi/ferrarolabs-sfondo-3840x2160.png` | Sfondo del tuo desktop. |
+| `palette/ferrarolabs-palette.{png,svg}` | Tavola dei colori, per riconoscerli a colpo d'occhio e passarli a chi stampa. |
+
+### Scartati
+
+| Cosa | Perché è stato tolto |
+|---|---|
+| Versione `mono-negativo` | Stessa forma di `mono`, solo in un altro colore. Nella stampa a un colore è lo stampatore a scegliere l'inchiostro. |
+| PNG a 256 e 512 px | Doppioni del 1024: qualsiasi app rimpicciolisce da sola. |
+| PNG delle versioni `mono` | Chi stampa usa gli SVG; a schermo si usano chiaro e scuro. |
+| Favicon e icone web (`favicon.ico`, `favicon.svg`, icone 180/192/512) | Il sito ancora non c'è. Si rigenerano quando esiste: lo script è nella storia git. |
+| Logo nel README del profilo GitHub | Ripeteva l'avatar a pochi centimetri, e in tema scuro in un'altra versione. |
 
 ## Palette
 
 | Nome | Ruolo | HEX | RGB | CMYK (indicativo) |
 |---|---|---|---|---|
-| **Inchiostro** | punzone e testo su chiaro, fondo delle anteprime | `#1A1C20` | 26 28 32 | 19 12 0 87 |
+| **Inchiostro** | punzone e testo su chiaro | `#1A1C20` | 26 28 32 | 19 12 0 87 |
 | **Carta** | sfondo chiaro, punzone e testo su scuro | `#F4F1EC` | 244 241 236 | 0 1 3 4 |
 | **Brace** | solo il cursore, unico accento | `#E8562A` | 232 86 42 | 0 63 82 9 |
-| Fondo | sfondi desktop e copertine scure | `#121418` | 18 20 24 | 25 17 0 91 |
-| Matrice | punzone tono su tono sugli sfondi | `#1C1F25` | 28 31 37 | 24 16 0 85 |
-| Cenere | scritta discreta sugli sfondi | `#6F6B64` | 111 107 100 | 0 4 10 56 |
+| Fondo | sfondo desktop e copertine scure | `#121418` | 18 20 24 | 25 17 0 91 |
+| Matrice | punzone tono su tono nello sfondo | `#1C1F25` | 28 31 37 | 24 16 0 85 |
+| Cenere | scritta discreta sullo sfondo | `#6F6B64` | 111 107 100 | 0 4 10 56 |
 
-I primi tre sono il marchio; gli ultimi tre servono solo per sfondi e copertine.
-Il CMYK è una conversione indicativa: per la stampa vera (magliette, sticker) fai una prova colore o scegli il Pantone su una mazzetta fisica.
+I primi tre sono il marchio; gli ultimi tre servono solo per sfondo e copertine.
+Il CMYK è una conversione indicativa: per la stampa vera fai una prova colore o scegli il Pantone su una mazzetta fisica.
 
 ### Contrasto (WCAG)
 
@@ -70,11 +75,11 @@ Il CMYK è una conversione indicativa: per la stampa vera (magliette, sticker) f
 
 ## Regole
 
-- Il cursore è **sempre** Brace, oppure dello stesso colore del punzone nelle versioni a un colore. Mai un altro colore.
+- Il cursore è **sempre** Brace, oppure dello stesso colore del punzone nella versione `mono`.
 - Niente gradienti, ombre, contorni o rotazioni sul logo.
 - Spazio libero attorno al logo: almeno un quarto del lato del punzone.
-- Il punzone sotto i 16 px non si usa; sotto i 32 px solo come favicon.
-- Non ridisegnare la scritta con un altro font, nemmeno con Geist Mono installato: usa gli SVG, che sono già tracciati.
+- Sotto i 16 px il punzone non si usa.
+- Non riscrivere la scritta con il font: usa gli SVG, che sono già tracciati.
 
 ## Carattere
 
@@ -98,8 +103,5 @@ node build-kit.js <cartella temporanea>
 powershell -File export-kit.ps1 <cartella temporanea>
 ```
 
-```powershell
-node build-kit.js <cartella temporanea> --ico
-```
-
-Lo sfondo desktop: `node build-sfondo.js 1920 1080`, poi screenshot di `sfondo-1920x1080.html` con Edge a fattore di scala 2.
+Sfondo: `node build-sfondo.js 1920 1080`, poi screenshot di `sfondo-1920x1080.html` con Edge a fattore di scala 2.
+Palette: `node build-palette.js <cartella con i font Geist Mono>`, poi screenshot di `palette.html`.

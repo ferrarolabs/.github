@@ -2,7 +2,8 @@
 // Usage: node brand/studio/build-kit.js <scratch folder>
 //   1. copies the master SVGs into kit/svg/
 //   2. writes one HTML page per PNG into <scratch>/pages and a list of them in <scratch>/renders.json
-//   3. export-kit.ps1 screenshots each page with headless Edge, then `node build-kit.js <scratch> --ico` builds favicon.ico
+//   3. export-kit.ps1 screenshots each page with headless Edge
+// Every file has a reason to exist: see kit/README.md. No site yet, so no favicons (git history has the generator).
 const fs = require('fs');
 const path = require('path');
 
@@ -10,37 +11,19 @@ const STUDIO = __dirname;
 const LOGO = path.join(STUDIO, 'logo');
 const KIT = path.join(STUDIO, '..', 'kit');
 const scratch = process.argv[2];
-if (!scratch) throw new Error('usage: node build-kit.js <scratch folder> [--ico]');
+if (!scratch) throw new Error('usage: node build-kit.js <scratch folder>');
 
 const P = { ink: '#1A1C20', paper: '#F4F1EC', ember: '#E8562A', ground: '#121418', die: '#1C1F25', ash: '#6F6B64' };
-const THEMES = ['chiaro', 'scuro', 'mono', 'mono-negativo'];
+// chiaro and scuro are for screens, where nobody recolours a file; mono is for one-ink printing,
+// where the printer picks the ink, so a light-ink copy would be the same shape twice.
+const THEMES = ['chiaro', 'scuro', 'mono'];
+const SCREEN = ['chiaro', 'scuro'];
 const KINDS = ['punzone', 'orizzontale', 'scritta'];
 
-// ---------- favicon.ico from the PNGs (ICO with PNG payloads) ----------
-if (process.argv.includes('--ico')) {
-  const sizes = [16, 32, 48];
-  const pngs = sizes.map((s) => fs.readFileSync(path.join(KIT, 'web', `favicon-${s}.png`)));
-  const head = Buffer.alloc(6 + 16 * sizes.length);
-  head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
-  let offset = head.length;
-  sizes.forEach((s, i) => {
-    const e = 6 + 16 * i;
-    head.writeUInt8(s, e); head.writeUInt8(s, e + 1); head.writeUInt8(0, e + 2); head.writeUInt8(0, e + 3);
-    head.writeUInt16LE(1, e + 4); head.writeUInt16LE(32, e + 6);
-    head.writeUInt32LE(pngs[i].length, e + 8); head.writeUInt32LE(offset, e + 12);
-    offset += pngs[i].length;
-  });
-  fs.writeFileSync(path.join(KIT, 'web', 'favicon.ico'), Buffer.concat([head, ...pngs]));
-  sizes.forEach((s) => fs.unlinkSync(path.join(KIT, 'web', `favicon-${s}.png`)));
-  console.log('favicon.ico ok');
-  process.exit(0);
-}
-
-for (const d of ['svg', 'png', 'web', 'social', 'sfondi']) fs.mkdirSync(path.join(KIT, d), { recursive: true });
+for (const d of ['svg', 'png', 'social', 'sfondi']) fs.mkdirSync(path.join(KIT, d), { recursive: true });
 
 // ---------- 1. master SVGs ----------
 for (const k of KINDS) for (const t of THEMES) fs.copyFileSync(path.join(LOGO, `${k}-${t}.svg`), path.join(KIT, 'svg', `ferrarolabs-${k}-${t}.svg`));
-fs.copyFileSync(path.join(LOGO, 'punzone-chiaro.svg'), path.join(KIT, 'web', 'favicon.svg'));
 
 // ---------- 2. pages to render ----------
 const read = (k, t) => fs.readFileSync(path.join(LOGO, `${k}-${t}.svg`), 'utf8');
@@ -65,22 +48,15 @@ const add = (out, w, h, html, transparent = true) => {
   renders.push({ html: file, out: path.join(KIT, out), win: [w * k, h * k], dsf: 1 / k, transparent });
 };
 
-// Logo PNGs, transparent background
-for (const t of THEMES) {
-  for (const s of [256, 512, 1024]) add(`png/ferrarolabs-punzone-${t}-${s}.png`, s, s, page(s, s, 'transparent', place(read('punzone', t), 0, 0, s)));
+// Logo PNGs for apps that take no SVG (slides, documents, LinkedIn posts): screen themes only and one size,
+// because apps scale down and printing uses the SVGs.
+for (const t of SCREEN) {
+  for (const s of [1024]) add(`png/ferrarolabs-punzone-${t}-${s}.png`, s, s, page(s, s, 'transparent', place(read('punzone', t), 0, 0, s)));
   for (const k of ['orizzontale', 'scritta']) {
     const svg = read(k, t);
     const w = 2000, h = Math.ceil(w / ratio(svg));
     add(`png/ferrarolabs-${k}-${t}-${w}.png`, w, h, page(w, h, 'transparent', place(svg, 0, 0, w)));
   }
-}
-
-// Web: favicon sizes (packed into favicon.ico later), apple touch icon, PWA icons
-for (const s of [16, 32, 48]) add(`web/favicon-${s}.png`, s, s, page(s, s, 'transparent', place(read('punzone', 'chiaro'), 0, 0, s)));
-for (const s of [180, 192, 512]) {
-  const name = s === 180 ? 'apple-touch-icon.png' : `icon-${s}.png`;
-  const m = Math.round(s * 0.12);
-  add(`web/${name}`, s, s, page(s, s, P.paper, place(read('punzone', 'chiaro'), m, m, s - 2 * m)), false);
 }
 
 // Social
