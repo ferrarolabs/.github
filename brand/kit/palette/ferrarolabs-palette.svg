@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="1116" viewBox="0 0 1408 1116" font-family="'Geist Mono', ui-monospace, Consolas, monospace">
+  <rect width="1408" height="1116" fill="#F4F1EC"/>
+  <text x="72" y="112" fill="#1A1C20" font-size="40" font-weight="600">ferrarolabs<tspan fill="#E8562A">_</tspan> palette</text>
+  <text x="72" y="148" fill="#1A1C20" font-size="22" font-weight="500" opacity=".6">riga 1: marchio · riga 2: solo sfondi e copertine</text>
+  <rect x="72" y="192" width="400" height="400" fill="#1A1C20"/>
+  <text x="104" y="256" fill="#F4F1EC" font-size="34" font-weight="600">Inchiostro</text>
+  <text x="104" y="520" fill="#F4F1EC" font-size="48" font-weight="700">#1A1C20</text>
+  <text x="104" y="560" fill="#F4F1EC" font-size="22" font-weight="500" opacity=".7">RGB 26 28 32 · marchio</text>
+  <rect x="504" y="192" width="400" height="400" fill="#F4F1EC" stroke="#1A1C20" stroke-opacity=".18" stroke-width="2"/>
+  <text x="536" y="256" fill="#1A1C20" font-size="34" font-weight="600">Carta</text>
+  <text x="536" y="520" fill="#1A1C20" font-size="48" font-weight="700">#F4F1EC</text>
+  <text x="536" y="560" fill="#1A1C20" font-size="22" font-weight="500" opacity=".7">RGB 244 241 236 · marchio</text>
+  <rect x="936" y="192" width="400" height="400" fill="#E8562A"/>
+  <text x="968" y="256" fill="#F4F1EC" font-size="34" font-weight="600">Brace</text>
+  <text x="968" y="520" fill="#F4F1EC" font-size="48" font-weight="700">#E8562A</text>
+  <text x="968" y="560" fill="#F4F1EC" font-size="22" font-weight="500" opacity=".7">RGB 232 86 42 · marchio</text>
+  <rect x="72" y="644" width="400" height="400" fill="#121418"/>
+  <text x="104" y="708" fill="#F4F1EC" font-size="34" font-weight="600">Fondo</text>
+  <text x="104" y="972" fill="#F4F1EC" font-size="48" font-weight="700">#121418</text>
+  <text x="104" y="1012" fill="#F4F1EC" font-size="22" font-weight="500" opacity=".7">RGB 18 20 24 · sfondi</text>
+  <rect x="504" y="644" width="400" height="400" fill="#1C1F25"/>
+  <text x="536" y="708" fill="#F4F1EC" font-size="34" font-weight="600">Matrice</text>
+  <text x="536" y="972" fill="#F4F1EC" font-size="48" font-weight="700">#1C1F25</text>
+  <text x="536" y="1012" fill="#F4F1EC" font-size="22" font-weight="500" opacity=".7">RGB 28 31 37 · sfondi</text>
+  <rect x="936" y="644" width="400" height="400" fill="#6F6B64"/>
+  <text x="968" y="708" fill="#F4F1EC" font-size="34" font-weight="600">Cenere</text>
+  <text x="968" y="972" fill="#F4F1EC" font-size="48" font-weight="700">#6F6B64</text>
+  <text x="968" y="1012" fill="#F4F1EC" font-size="22" font-weight="500" opacity=".7">RGB 111 107 100 · sfondi</text>
+</svg>
