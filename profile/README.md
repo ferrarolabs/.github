@@ -1,4 +1,7 @@
-<img src="https://raw.githubusercontent.com/ferrarolabs/.github/main/brand/logo-1024.png" alt="ferrarolabs" width="96" align="right">
+<picture align="right">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ferrarolabs/.github/main/brand/kit/png/ferrarolabs-punzone-scuro-256.png">
+  <img src="https://raw.githubusercontent.com/ferrarolabs/.github/main/brand/kit/png/ferrarolabs-punzone-chiaro-256.png" alt="ferrarolabs" width="96" align="right">
+</picture>
 
 # ferrarolabs
 
@@ -20,4 +23,4 @@ I decide what to build and approve what ships. Claude Code agents write the code
 - **Every check is seen failing once.** A guardrail that has never blocked anything hasn't been tested.
 - **Decisions are written down.** Each repo keeps a decision log or ADRs, so the next session knows why.
 
-<sub>The name comes from *Ferraro*: the smith. The mark is iron's tile in the periodic table, with a cursor still hot from the forge.</sub>
+<sub>The name comes from *Ferraro*: the smith. The mark is a smith's punch, the stamp struck into every finished piece: an <code>f</code> and a cursor still hot from the forge.</sub>
