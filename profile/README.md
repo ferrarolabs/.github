@@ -1,5 +1,3 @@
-# ferrarolabs
-
 My workshop: where I build my own projects, from the first sketch to something people can use.
 
 Each repository is one project, with its code, its plan and the reasons behind its choices. The pinned ones are those I'm working on now.
