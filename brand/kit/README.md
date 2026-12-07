@@ -38,6 +38,7 @@ Per questo il README del profilo GitHub non ha più il logo: l'avatar dell'org �
 | `social/linkedin-copertina-1584x396.png` | **In uso**: copertina del tuo profilo LinkedIn, dove l'org compare accanto al CV. Tiene il tuo messaggio da frontend engineer in stile ferrarolabs; testo a destra perché la foto profilo copre il basso a sinistra. |
 | `social/linkedin-in-primo-piano-{jamly,agent-kit}-1200x627.png` | **In uso**: miniature dei due elementi in primo piano su LinkedIn, che portano ai repo. |
 | `sfondi/ferrarolabs-sfondo-3840x2160.png` | Sfondo del tuo desktop. |
+| `sfondi/ferrarolabs-sfondo-telefono-1440x3200.png` | Sfondo del tuo smartphone, stesso stile del desktop. Formato 20:9: va bene su qualsiasi telefono recente (iPhone e Android), che ritaglia solo pochi pixel sopra e sotto. Orologio e notifiche cadono sul fondo e sul punzone tono su tono, mai sul cursore. |
 | `palette/ferrarolabs-palette.{png,svg}` | Tavola dei colori, per riconoscerli a colpo d'occhio e passarli a chi stampa. |
 
 ### Scartati
@@ -105,4 +106,5 @@ powershell -File export-kit.ps1 <cartella temporanea>
 ```
 
 Sfondo: `node build-sfondo.js 1920 1080`, poi screenshot di `sfondo-1920x1080.html` con Edge a fattore di scala 2.
+Sfondo telefono: `node build-sfondo-telefono.js 720 1600`, poi screenshot di `sfondo-telefono-720x1600.html` con Edge a fattore di scala 2.
 Palette: `node build-palette.js <cartella con i font Geist Mono>`, poi screenshot di `palette.html`.
